@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Second Scan · Freight support</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="frame mast">
+  <span class="brand"><b aria-hidden="true">↳</b> Second Scan</span>
+  <div class="note">Freight support <span>/</span> ContextCon 02</div>
+  <div class="badge">Local replay</div>
+</div></header>
+<main class="frame">
+  <section class="lead">
+    <div><div class="mono over">Dispatch log &nbsp; / &nbsp; Day shift</div>
+      <h1>One pickup or two?</h1>
+      <p class="intro">Follow a fix from Porto to Harbor. Change one fact to see when the agent calls a dispatcher.</p>
+    </div>
+    <div class="count" aria-live="polite"><div class="mono">Inbox</div><strong id="cnt">01 / 36</strong><button id="reset" type="button">Restart replay</button></div>
+  </section>
+  <section class="desk">
+    <nav class="routes" aria-label="Case family"><h2>Casebook</h2><div id="rail"></div></nav>
+    <article>
+      <div class="row"><span id="ticketNo" class="mono ink"></span><span id="shift" class="mono"></span></div>
+      <div class="speech"><p id="msg"></p><p id="translation"></p></div>
+      <h3 class="mono">Evidence on this ticket</h3>
+      <div id="facts"></div>
+      <div class="action"><button type="button" id="next">Approve fix and change shifts →</button></div>
+    </article>
+    <aside id="decision" aria-live="polite">
+      <h2><span class="amber">✳</span> Decision trace</h2>
+      <div id="state"></div>
+      <h3 class="mono">Agent recommendation</h3>
+      <p id="answer"></p>
+      <div id="link"></div>
+      <div class="ruling" id="logic"></div>
+      <details><summary>View the memory receipt</summary><p id="receipt"></p></details>
+    </aside>
+  </section>
+  <div class="foot"><span>36 synthetic tickets &nbsp; · &nbsp; 6 issue types &nbsp; · &nbsp; EN + PT-BR</span><button id="summaryBtn" type="button">Review local benchmark ↗</button></div>
+  <dialog id="results"><div class="row"><span class="mono">Offline replay / 36 synthetic tickets</span><button id="close" type="button" aria-label="Close results">×</button></div>
+  <h2>When did memory help?</h2>
+  <div id="score"></div><p class="caption">Input length uses the o200k_base tokenizer. The local replay measures routing and retrieval on one machine. Hosted Meko timing requires an authenticated run. A step is one recorded search, lookup, check, approval, write, citation or escalation.</p></dialog>
+</main>
+<script src="dispatch.js"></script>
+<script src="benchmark.js"></script>
+<script src="view.js"></script>
+</body></html>

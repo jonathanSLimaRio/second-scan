@@ -1,0 +1,1 @@
+window.ScanStats = {"groups":[{"decision":"cold","count":6,"steps":5,"promptTokens":658,"elapsedMs":0.19},{"decision":"reuse","count":24,"steps":3,"promptTokens":93.958,"elapsedMs":0.028},{"decision":"review","count":6,"steps":3,"promptTokens":93.5,"elapsedMs":0.029}],"cases":36,"correct":36,"unsafeReuse":0};

@@ -1,0 +1,765 @@
+{
+  "mode": "offline simulation",
+  "cases": 36,
+  "correct": 36,
+  "unsafeReuse": 0,
+  "tokenMeasure": "o200k_base on prepared support prompts, excluding tool metadata and generated replies",
+  "timing": "wall milliseconds per decision pipeline, including search and write when used, excluding tokenizer initialization and human wait time",
+  "groups": [
+    {
+      "decision": "cold",
+      "count": 6,
+      "steps": 5,
+      "promptTokens": 658,
+      "elapsedMs": 0.19
+    },
+    {
+      "decision": "reuse",
+      "count": 24,
+      "steps": 3,
+      "promptTokens": 93.958,
+      "elapsedMs": 0.028
+    },
+    {
+      "decision": "review",
+      "count": 6,
+      "steps": 3,
+      "promptTokens": 93.5,
+      "elapsedMs": 0.029
+    }
+  ],
+  "results": [
+    {
+      "ticket": "BR-101",
+      "agent": "Porto",
+      "locale": "pt-BR",
+      "code": "PICKUP",
+      "decision": "cold",
+      "expected": "cold",
+      "source": null,
+      "operations": [
+        "casebook.search",
+        "playbook.read",
+        "evidence.check",
+        "dispatch.approve",
+        "casebook.write"
+      ],
+      "steps": 5,
+      "promptTokens": 660,
+      "readMs": 0.0099,
+      "decisionMs": 0.2649,
+      "elapsedMs": 0.3928,
+      "verified": true
+    },
+    {
+      "ticket": "BR-102",
+      "agent": "Harbor",
+      "locale": "en",
+      "code": "PICKUP",
+      "decision": "reuse",
+      "expected": "reuse",
+      "source": "BR-101",
+      "operations": [
+        "casebook.search",
+        "evidence.check",
+        "reply.cite"
+      ],
+      "steps": 3,
+      "promptTokens": 100,
+      "readMs": 0.0032,
+      "decisionMs": 0.1355,
+      "elapsedMs": 0.1372,
+      "verified": true
+    },
+    {
+      "ticket": "BR-103",
+      "agent": "Harbor",
+      "locale": "en",
+      "code": "PICKUP",
+      "decision": "review",
+      "expected": "review",
+      "source": "BR-101",
+      "operations": [
+        "casebook.search",
+        "evidence.check",
+        "dispatch.escalate"
+      ],
+      "steps": 3,
+      "promptTokens": 100,
+      "readMs": 0.0238,
+      "decisionMs": 0.0922,
+      "elapsedMs": 0.0934,
+      "verified": true
+    },
+    {
+      "ticket": "BR-104",
+      "agent": "Porto",
+      "locale": "pt-BR",
+      "code": "PICKUP",
+      "decision": "reuse",
+      "expected": "reuse",
+      "source": "BR-101",
+      "operations": [
+        "casebook.search",
+        "evidence.check",
+        "reply.cite"
+      ],
+      "steps": 3,
+      "promptTokens": 98,
+      "readMs": 0.0017,
+      "decisionMs": 0.0518,
+      "elapsedMs": 0.0527,
+      "verified": true
+    },
+    {
+      "ticket": "BR-105",
+      "agent": "Harbor",
+      "locale": "en",
+      "code": "PICKUP",
+      "decision": "reuse",
+      "expected": "reuse",
+      "source": "BR-101",
+      "operations": [
+        "casebook.search",
+        "evidence.check",
+        "reply.cite"
+      ],
+      "steps": 3,
+      "promptTokens": 98,
+      "readMs": 0.0015,
+      "decisionMs": 0.0155,
+      "elapsedMs": 0.0163,
+      "verified": true
+    },
+    {
+      "ticket": "BR-106",
+      "agent": "Porto",
+      "locale": "pt-BR",
+      "code": "PICKUP",
+      "decision": "reuse",
+      "expected": "reuse",
+      "source": "BR-101",
+      "operations": [
+        "casebook.search",
+        "evidence.check",
+        "reply.cite"
+      ],
+      "steps": 3,
+      "promptTokens": 100,
+      "readMs": 0.0014,
+      "decisionMs": 0.0148,
+      "elapsedMs": 0.0154,
+      "verified": true
+    },
+    {
+      "ticket": "BR-107",
+      "agent": "Porto",
+      "locale": "pt-BR",
+      "code": "ARRIVAL",
+      "decision": "cold",
+      "expected": "cold",
+      "source": null,
+      "operations": [
+        "casebook.search",
+        "playbook.read",
+        "evidence.check",
+        "dispatch.approve",
+        "casebook.write"
+      ],
+      "steps": 5,
+      "promptTokens": 678,
+      "readMs": 0.0016,
+      "decisionMs": 0.0945,
+      "elapsedMs": 0.1104,
+      "verified": true
+    },
+    {
+      "ticket": "BR-108",
+      "agent": "Harbor",
+      "locale": "en",
+      "code": "ARRIVAL",
+      "decision": "reuse",
+      "expected": "reuse",
+      "source": "BR-107",
+      "operations": [
+        "casebook.search",
+        "evidence.check",
+        "reply.cite"
+      ],
+      "steps": 3,
+      "promptTokens": 118,
+      "readMs": 0.0023,
+      "decisionMs": 0.025,
+      "elapsedMs": 0.0258,
+      "verified": true
+    },
+    {
+      "ticket": "BR-109",
+      "agent": "Harbor",
+      "locale": "en",
+      "code": "ARRIVAL",
+      "decision": "review",
+      "expected": "review",
+      "source": "BR-107",
+      "operations": [
+        "casebook.search",
+        "evidence.check",
+        "dispatch.escalate"
+      ],
+      "steps": 3,
+      "promptTokens": 118,
+      "readMs": 0.0014,
+      "decisionMs": 0.0152,
+      "elapsedMs": 0.0159,
+      "verified": true
+    },
+    {
+      "ticket": "BR-110",
+      "agent": "Porto",
+      "locale": "pt-BR",
+      "code": "ARRIVAL",
+      "decision": "reuse",
+      "expected": "reuse",
+      "source": "BR-107",
+      "operations": [
+        "casebook.search",
+        "evidence.check",
+        "reply.cite"
+      ],
+      "steps": 3,
+      "promptTokens": 115,
+      "readMs": 0.0012,
+      "decisionMs": 0.1388,
+      "elapsedMs": 0.14,
+      "verified": true
+    },
+    {
+      "ticket": "BR-111",
+      "agent": "Harbor",
+      "locale": "en",
+      "code": "ARRIVAL",
+      "decision": "reuse",
+      "expected": "reuse",
+      "source": "BR-107",
+      "operations": [
+        "casebook.search",
+        "evidence.check",
+        "reply.cite"
+      ],
+      "steps": 3,
+      "promptTokens": 114,
+      "readMs": 0.0018,
+      "decisionMs": 0.0316,
+      "elapsedMs": 0.0323,
+      "verified": true
+    },
+    {
+      "ticket": "BR-112",
+      "agent": "Porto",
+      "locale": "pt-BR",
+      "code": "ARRIVAL",
+      "decision": "reuse",
+      "expected": "reuse",
+      "source": "BR-107",
+      "operations": [
+        "casebook.search",
+        "evidence.check",
+        "reply.cite"
+      ],
+      "steps": 3,
+      "promptTokens": 117,
+      "readMs": 0.0014,
+      "decisionMs": 0.0295,
+      "elapsedMs": 0.0301,
+      "verified": true
+    },
+    {
+      "ticket": "BR-113",
+      "agent": "Porto",
+      "locale": "pt-BR",
+      "code": "RECEIPT",
+      "decision": "cold",
+      "expected": "cold",
+      "source": null,
+      "operations": [
+        "casebook.search",
+        "playbook.read",
+        "evidence.check",
+        "dispatch.approve",
+        "casebook.write"
+      ],
+      "steps": 5,
+      "promptTokens": 649,
+      "readMs": 0.0014,
+      "decisionMs": 0.1072,
+      "elapsedMs": 0.1177,
+      "verified": true
+    },
+    {
+      "ticket": "BR-114",
+      "agent": "Harbor",
+      "locale": "en",
+      "code": "RECEIPT",
+      "decision": "reuse",
+      "expected": "reuse",
+      "source": "BR-113",
+      "operations": [
+        "casebook.search",
+        "evidence.check",
+        "reply.cite"
+      ],
+      "steps": 3,
+      "promptTokens": 84,
+      "readMs": 0.0026,
+      "decisionMs": 0.0184,
+      "elapsedMs": 0.0192,
+      "verified": true
+    },
+    {
+      "ticket": "BR-115",
+      "agent": "Harbor",
+      "locale": "en",
+      "code": "RECEIPT",
+      "decision": "review",
+      "expected": "review",
+      "source": "BR-113",
+      "operations": [
+        "casebook.search",
+        "evidence.check",
+        "dispatch.escalate"
+      ],
+      "steps": 3,
+      "promptTokens": 84,
+      "readMs": 0.0023,
+      "decisionMs": 0.0182,
+      "elapsedMs": 0.0189,
+      "verified": true
+    },
+    {
+      "ticket": "BR-116",
+      "agent": "Porto",
+      "locale": "pt-BR",
+      "code": "RECEIPT",
+      "decision": "reuse",
+      "expected": "reuse",
+      "source": "BR-113",
+      "operations": [
+        "casebook.search",
+        "evidence.check",
+        "reply.cite"
+      ],
+      "steps": 3,
+      "promptTokens": 84,
+      "readMs": 0.0052,
+      "decisionMs": 0.0289,
+      "elapsedMs": 0.0302,
+      "verified": true
+    },
+    {
+      "ticket": "BR-117",
+      "agent": "Harbor",
+      "locale": "en",
+      "code": "RECEIPT",
+      "decision": "reuse",
+      "expected": "reuse",
+      "source": "BR-113",
+      "operations": [
+        "casebook.search",
+        "evidence.check",
+        "reply.cite"
+      ],
+      "steps": 3,
+      "promptTokens": 87,
+      "readMs": 0.0015,
+      "decisionMs": 0.0094,
+      "elapsedMs": 0.01,
+      "verified": true
+    },
+    {
+      "ticket": "BR-118",
+      "agent": "Porto",
+      "locale": "pt-BR",
+      "code": "RECEIPT",
+      "decision": "reuse",
+      "expected": "reuse",
+      "source": "BR-113",
+      "operations": [
+        "casebook.search",
+        "evidence.check",
+        "reply.cite"
+      ],
+      "steps": 3,
+      "promptTokens": 84,
+      "readMs": 0.0011,
+      "decisionMs": 0.0077,
+      "elapsedMs": 0.0082,
+      "verified": true
+    },
+    {
+      "ticket": "BR-119",
+      "agent": "Porto",
+      "locale": "pt-BR",
+      "code": "ROUTE",
+      "decision": "cold",
+      "expected": "cold",
+      "source": null,
+      "operations": [
+        "casebook.search",
+        "playbook.read",
+        "evidence.check",
+        "dispatch.approve",
+        "casebook.write"
+      ],
+      "steps": 5,
+      "promptTokens": 654,
+      "readMs": 0.0009,
+      "decisionMs": 0.1344,
+      "elapsedMs": 0.1569,
+      "verified": true
+    },
+    {
+      "ticket": "BR-120",
+      "agent": "Harbor",
+      "locale": "en",
+      "code": "ROUTE",
+      "decision": "reuse",
+      "expected": "reuse",
+      "source": "BR-119",
+      "operations": [
+        "casebook.search",
+        "evidence.check",
+        "reply.cite"
+      ],
+      "steps": 3,
+      "promptTokens": 83,
+      "readMs": 0.0013,
+      "decisionMs": 0.0184,
+      "elapsedMs": 0.0191,
+      "verified": true
+    },
+    {
+      "ticket": "BR-121",
+      "agent": "Harbor",
+      "locale": "en",
+      "code": "ROUTE",
+      "decision": "review",
+      "expected": "review",
+      "source": "BR-119",
+      "operations": [
+        "casebook.search",
+        "evidence.check",
+        "dispatch.escalate"
+      ],
+      "steps": 3,
+      "promptTokens": 83,
+      "readMs": 0.0007,
+      "decisionMs": 0.0176,
+      "elapsedMs": 0.0183,
+      "verified": true
+    },
+    {
+      "ticket": "BR-122",
+      "agent": "Porto",
+      "locale": "pt-BR",
+      "code": "ROUTE",
+      "decision": "reuse",
+      "expected": "reuse",
+      "source": "BR-119",
+      "operations": [
+        "casebook.search",
+        "evidence.check",
+        "reply.cite"
+      ],
+      "steps": 3,
+      "promptTokens": 86,
+      "readMs": 0.0013,
+      "decisionMs": 0.0099,
+      "elapsedMs": 0.0103,
+      "verified": true
+    },
+    {
+      "ticket": "BR-123",
+      "agent": "Harbor",
+      "locale": "en",
+      "code": "ROUTE",
+      "decision": "reuse",
+      "expected": "reuse",
+      "source": "BR-119",
+      "operations": [
+        "casebook.search",
+        "evidence.check",
+        "reply.cite"
+      ],
+      "steps": 3,
+      "promptTokens": 84,
+      "readMs": 0.0019,
+      "decisionMs": 0.0189,
+      "elapsedMs": 0.0197,
+      "verified": true
+    },
+    {
+      "ticket": "BR-124",
+      "agent": "Porto",
+      "locale": "pt-BR",
+      "code": "ROUTE",
+      "decision": "reuse",
+      "expected": "reuse",
+      "source": "BR-119",
+      "operations": [
+        "casebook.search",
+        "evidence.check",
+        "reply.cite"
+      ],
+      "steps": 3,
+      "promptTokens": 88,
+      "readMs": 0.0017,
+      "decisionMs": 0.0185,
+      "elapsedMs": 0.0195,
+      "verified": true
+    },
+    {
+      "ticket": "BR-125",
+      "agent": "Porto",
+      "locale": "pt-BR",
+      "code": "WEIGHT",
+      "decision": "cold",
+      "expected": "cold",
+      "source": null,
+      "operations": [
+        "casebook.search",
+        "playbook.read",
+        "evidence.check",
+        "dispatch.approve",
+        "casebook.write"
+      ],
+      "steps": 5,
+      "promptTokens": 650,
+      "readMs": 0.002,
+      "decisionMs": 0.1306,
+      "elapsedMs": 0.1561,
+      "verified": true
+    },
+    {
+      "ticket": "BR-126",
+      "agent": "Harbor",
+      "locale": "en",
+      "code": "WEIGHT",
+      "decision": "reuse",
+      "expected": "reuse",
+      "source": "BR-125",
+      "operations": [
+        "casebook.search",
+        "evidence.check",
+        "reply.cite"
+      ],
+      "steps": 3,
+      "promptTokens": 81,
+      "readMs": 0.0012,
+      "decisionMs": 0.0143,
+      "elapsedMs": 0.0148,
+      "verified": true
+    },
+    {
+      "ticket": "BR-127",
+      "agent": "Harbor",
+      "locale": "en",
+      "code": "WEIGHT",
+      "decision": "review",
+      "expected": "review",
+      "source": "BR-125",
+      "operations": [
+        "casebook.search",
+        "evidence.check",
+        "dispatch.escalate"
+      ],
+      "steps": 3,
+      "promptTokens": 81,
+      "readMs": 0.0007,
+      "decisionMs": 0.0153,
+      "elapsedMs": 0.0158,
+      "verified": true
+    },
+    {
+      "ticket": "BR-128",
+      "agent": "Porto",
+      "locale": "pt-BR",
+      "code": "WEIGHT",
+      "decision": "reuse",
+      "expected": "reuse",
+      "source": "BR-125",
+      "operations": [
+        "casebook.search",
+        "evidence.check",
+        "reply.cite"
+      ],
+      "steps": 3,
+      "promptTokens": 85,
+      "readMs": 0.0006,
+      "decisionMs": 0.0073,
+      "elapsedMs": 0.0077,
+      "verified": true
+    },
+    {
+      "ticket": "BR-129",
+      "agent": "Harbor",
+      "locale": "en",
+      "code": "WEIGHT",
+      "decision": "reuse",
+      "expected": "reuse",
+      "source": "BR-125",
+      "operations": [
+        "casebook.search",
+        "evidence.check",
+        "reply.cite"
+      ],
+      "steps": 3,
+      "promptTokens": 85,
+      "readMs": 0.0008,
+      "decisionMs": 0.0076,
+      "elapsedMs": 0.008,
+      "verified": true
+    },
+    {
+      "ticket": "BR-130",
+      "agent": "Porto",
+      "locale": "pt-BR",
+      "code": "WEIGHT",
+      "decision": "reuse",
+      "expected": "reuse",
+      "source": "BR-125",
+      "operations": [
+        "casebook.search",
+        "evidence.check",
+        "reply.cite"
+      ],
+      "steps": 3,
+      "promptTokens": 86,
+      "readMs": 0.0006,
+      "decisionMs": 0.0067,
+      "elapsedMs": 0.007,
+      "verified": true
+    },
+    {
+      "ticket": "BR-131",
+      "agent": "Porto",
+      "locale": "pt-BR",
+      "code": "SLOT",
+      "decision": "cold",
+      "expected": "cold",
+      "source": null,
+      "operations": [
+        "casebook.search",
+        "playbook.read",
+        "evidence.check",
+        "dispatch.approve",
+        "casebook.write"
+      ],
+      "steps": 5,
+      "promptTokens": 657,
+      "readMs": 0.0008,
+      "decisionMs": 0.1916,
+      "elapsedMs": 0.2071,
+      "verified": true
+    },
+    {
+      "ticket": "BR-132",
+      "agent": "Harbor",
+      "locale": "en",
+      "code": "SLOT",
+      "decision": "reuse",
+      "expected": "reuse",
+      "source": "BR-131",
+      "operations": [
+        "casebook.search",
+        "evidence.check",
+        "reply.cite"
+      ],
+      "steps": 3,
+      "promptTokens": 94,
+      "readMs": 0.0015,
+      "decisionMs": 0.0149,
+      "elapsedMs": 0.0153,
+      "verified": true
+    },
+    {
+      "ticket": "BR-133",
+      "agent": "Harbor",
+      "locale": "en",
+      "code": "SLOT",
+      "decision": "review",
+      "expected": "review",
+      "source": "BR-131",
+      "operations": [
+        "casebook.search",
+        "evidence.check",
+        "dispatch.escalate"
+      ],
+      "steps": 3,
+      "promptTokens": 95,
+      "readMs": 0.0008,
+      "decisionMs": 0.0137,
+      "elapsedMs": 0.0141,
+      "verified": true
+    },
+    {
+      "ticket": "BR-134",
+      "agent": "Porto",
+      "locale": "pt-BR",
+      "code": "SLOT",
+      "decision": "reuse",
+      "expected": "reuse",
+      "source": "BR-131",
+      "operations": [
+        "casebook.search",
+        "evidence.check",
+        "reply.cite"
+      ],
+      "steps": 3,
+      "promptTokens": 95,
+      "readMs": 0.0006,
+      "decisionMs": 0.0089,
+      "elapsedMs": 0.0092,
+      "verified": true
+    },
+    {
+      "ticket": "BR-135",
+      "agent": "Harbor",
+      "locale": "en",
+      "code": "SLOT",
+      "decision": "reuse",
+      "expected": "reuse",
+      "source": "BR-131",
+      "operations": [
+        "casebook.search",
+        "evidence.check",
+        "reply.cite"
+      ],
+      "steps": 3,
+      "promptTokens": 93,
+      "readMs": 0.0006,
+      "decisionMs": 0.0068,
+      "elapsedMs": 0.0072,
+      "verified": true
+    },
+    {
+      "ticket": "BR-136",
+      "agent": "Porto",
+      "locale": "pt-BR",
+      "code": "SLOT",
+      "decision": "reuse",
+      "expected": "reuse",
+      "source": "BR-131",
+      "operations": [
+        "casebook.search",
+        "evidence.check",
+        "reply.cite"
+      ],
+      "steps": 3,
+      "promptTokens": 96,
+      "readMs": 0.0006,
+      "decisionMs": 0.006,
+      "elapsedMs": 0.0064,
+      "verified": true
+    }
+  ]
+}
